@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CNN-Based Image Classification System | Nirmalkumar V</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="detail">
+    <div class="container detail__body">
+      <a class="link detail__back" href="index.html#projects">← Back to portfolio</a>
+      <h1 class="detail__title">CNN-Based Image Classification System</h1>
+      <section class="detail__section">
+        <h2 class="detail__h2">Overview</h2>
+        <p class="detail__text">A deep learning image classification project that uses a Convolutional Neural Network (CNN) to classify input images into eight different categories.</p>
+        <p class="detail__text">The model is developed using TensorFlow and Keras, with image preprocessing, model training, validation, and prediction workflows.</p>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Problem statement</h2>
+        <p class="detail__text">Manually categorizing large collections of images is time-consuming and inefficient. An automated image classification system can learn visual patterns and assign images to predefined categories.</p>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Key features</h2>
+        <ul class="detail__list">
+          <li>Eight-class image classification.</li>
+          <li>Automated image loading and preprocessing.</li>
+          <li>Dataset separation into training, testing, and validation sets.</li>
+          <li>CNN architecture for extracting visual features.</li>
+          <li>Dropout regularization to reduce overfitting.</li>
+          <li>Softmax-based class probability generation.</li>
+          <li>Prediction with confidence scores.</li>
+          <li>Model evaluation using accuracy and macro-averaged precision.</li>
+        </ul>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Model architecture</h2>
+        <div class="table-wrap"><table class="spec">
+          <thead><tr><th>Layer</th><th>Configuration</th></tr></thead>
+          <tbody>
+            <tr><td>Input</td><td>Image normalization (0–1)</td></tr>
+            <tr><td>Conv2D</td><td>16 filters, 3×3</td></tr>
+            <tr><td>Conv2D</td><td>32 filters, 3×3</td></tr>
+            <tr><td>Conv2D</td><td>64 filters</td></tr>
+            <tr><td>Pooling</td><td>MaxPooling2D</td></tr>
+            <tr><td>Flatten</td><td>Feature conversion</td></tr>
+            <tr><td>Dropout</td><td>0.2</td></tr>
+            <tr><td>Dense</td><td>128 neurons</td></tr>
+            <tr><td>Output</td><td>8 classes</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Training configuration</h2>
+        <ul class="detail__list">
+          <li>Framework: TensorFlow / Keras</li>
+          <li>Architecture: Sequential CNN</li>
+          <li>Optimizer: Adam</li>
+          <li>Training epochs: 25</li>
+          <li>Evaluation: Accuracy and macro precision</li>
+          <li>Prediction: Softmax and Argmax</li>
+        </ul>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Technology stack</h2>
+        <ul class="tags">
+          <li class="tag">Python</li>
+          <li class="tag">TensorFlow</li>
+          <li class="tag">Keras</li>
+          <li class="tag">NumPy</li>
+          <li class="tag">CNN</li>
+          <li class="tag">Deep Learning</li>
+        </ul>
+      </section>
+      <div class="actions detail__links">
+        <span class="btn btn--secondary btn--disabled" aria-disabled="true">Live demo: soon</span>
+        <a class="btn btn--secondary" href="https://github.com/nirmalkumar11/Ambulance_Detection" target="_blank" rel="noopener noreferrer">Code</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

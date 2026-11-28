@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartInplace – Affordable Interactive Smartboard | Nirmalkumar V</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="detail">
+    <div class="container detail__body">
+      <a class="link detail__back" href="index.html#projects">← Back to portfolio</a>
+      <h1 class="detail__title">SmartInplace – Affordable Interactive Smartboard</h1>
+      <section class="detail__section">
+        <h2 class="detail__h2">Overview</h2>
+        <p class="detail__text">SmartInplace transforms an ordinary projector and whiteboard into an interactive digital surface without requiring an expensive commercial smartboard.</p>
+        <p class="detail__text">The system uses an infrared camera, four fixed IR LEDs, and an IR-enabled pen to track pen movements. The captured coordinates are calibrated and mapped to computer screen coordinates, allowing users to interact with projected content.</p>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Problem statement</h2>
+        <p class="detail__text">Traditional interactive smartboards are expensive, making them difficult for budget-constrained schools and educational institutions to adopt. Existing projectors and whiteboards often lack interactive capabilities.</p>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Our solution</h2>
+        <p class="detail__text">SmartInplace provides an affordable hardware-software solution that adds interactive functionality to existing projection setups.</p>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Key features</h2>
+        <ul class="detail__list">
+          <li>IR-based pen tracking using computer vision.</li>
+          <li>Four-corner calibration to identify the projection surface.</li>
+          <li>Coordinate mapping between camera and computer screen.</li>
+          <li>Real-time mouse cursor movement using the IR pen.</li>
+          <li>ESP-01 Wi-Fi communication for button controls.</li>
+          <li>UDP-based communication between hardware and software.</li>
+          <li>Left-click and right-click functionality.</li>
+          <li>Surface recalibration without restarting the application.</li>
+        </ul>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">Technology stack</h2>
+        <ul class="tags">
+          <li class="tag">Python</li>
+          <li class="tag">OpenCV</li>
+          <li class="tag">NumPy</li>
+          <li class="tag">PyAutoGUI</li>
+          <li class="tag">ESP-01</li>
+          <li class="tag">Infrared Camera</li>
+          <li class="tag">IR LEDs</li>
+          <li class="tag">UDP</li>
+          <li class="tag">Wi-Fi</li>
+        </ul>
+      </section>
+      <section class="detail__section">
+        <h2 class="detail__h2">System workflow</h2>
+        <ol class="flow">
+          <li><strong>IR Camera + Four Corner LEDs</strong><span>Capture and calibrate the projected surface</span></li>
+          <li><strong>IR Pen Detection</strong><span>OpenCV thresholding and contour detection</span></li>
+          <li><strong>Coordinate Mapping</strong><span>Convert camera coordinates into screen coordinates</span></li>
+          <li><strong>Interactive Computer Screen</strong><span>Cursor movement and mouse button control</span></li>
+        </ol>
+        <p class="detail__text">Separate ESP-01 Wi-Fi/UDP button-control pipeline handles mouse clicks.</p>
+      </section>
+      <div class="actions detail__links">
+        <span class="btn btn--secondary btn--disabled" aria-disabled="true">Live demo: soon</span>
+        <a class="btn btn--secondary" href="https://github.com/nirmalkumar11/SmartInplace" target="_blank" rel="noopener noreferrer">Code</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

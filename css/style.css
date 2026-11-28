@@ -1,0 +1,743 @@
+/* ==========================================================
+   1. VARIABLES — every color is defined once, here
+   ========================================================== */
+:root {
+  --bg: #0B1120;
+  --surface: #111A2E;
+  --surface-hi: #172238;
+  --border: #243049;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --accent: #38BDF8;
+  --accent-2: #818CF8;                       /* second accent, used in gradients */
+  --accent-tint: rgba(56, 189, 248, 0.1);
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================
+   2. BASE (mobile first)
+   ========================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* keeps anchors clear of the sticky nav */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  counter-reset: section;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+h1, h2, h3 { margin: 0; line-height: 1.15; color: var(--text); letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.5rem, 6.5vw, 4.25rem); font-weight: 700; overflow-wrap: break-word; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+
+p { margin: 0 0 16px; }
+a { color: inherit; text-decoration: none; transition: color 0.2s; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* thin custom scrollbar (WebKit/Blink + Firefox) */
+html { scrollbar-color: var(--border) var(--bg); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; border: 2px solid var(--bg); }
+
+/* ==========================================================
+   3. LAYOUT HELPERS
+   ========================================================== */
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.section { position: relative; padding: 112px 0; background: var(--bg); }
+.section--alt {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* numbered section titles: "01  About me" — numbers come from CSS, no HTML needed */
+.section__title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 56px;
+  counter-increment: section;
+}
+.section__title::before {
+  content: counter(section, decimal-leading-zero);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.section__title::after {                     /* fading rule after the title */
+  content: "";
+  flex: 1;
+  max-width: 220px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+.section__title--tight { margin-bottom: 24px; }
+.section__lead { max-width: 60ch; margin-bottom: 32px; color: var(--text-muted); font-size: 1.1rem; }
+.text-block { max-width: 65ch; }
+.text-block p { color: #CBD5E1; }
+
+.grid { display: grid; gap: 24px; }
+
+/* ==========================================================
+   4. COMPONENTS: buttons, links, cards, tags
+   ========================================================== */
+.actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.25s, background-color 0.2s, border-color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary {
+  background: var(--gradient);
+  color: var(--bg);
+  box-shadow: 0 8px 24px -8px var(--accent-glow);
+}
+.btn--primary:hover { box-shadow: 0 14px 32px -8px rgba(56, 189, 248, 0.5); }
+.btn--secondary {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn--secondary:hover { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+}
+a.link:hover { color: var(--text); }
+a.link[target="_blank"]::after {            /* little arrow on external links */
+  content: "↗";
+  font-size: 0.95em;
+  transition: transform 0.2s;
+}
+a.link[target="_blank"]:hover::after { transform: translate(2px, -2px); }
+.link--pending { color: var(--text-muted); font-weight: 400; font-style: italic; } /* not clickable */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.card--inverse { background: var(--bg); }
+.card h3 { margin-bottom: 16px; }
+.card__text { color: var(--text-muted); }
+
+/* hover lift + glowing edge on every card except the static "facts" panel */
+.card:not(.facts):hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(56, 189, 248, 0.15), 0 0 40px -12px var(--accent-glow);
+}
+/* gradient hairline across the top of each card */
+.card:not(.facts)::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.card:not(.facts):hover::before { opacity: 1; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #CBD5E1;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+
+/* ==========================================================
+   5. NAVIGATION BAR (glass effect)
+   ========================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 64px;
+  background: rgba(11, 17, 32, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(36, 48, 73, 0.7);
+}
+.nav { display: flex; align-items: center; gap: 16px; height: 100%; }
+.nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.nav__logo::before {                         /* glowing status dot */
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.nav__links {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;            /* links scroll sideways on phones, no hamburger */
+  scrollbar-width: none;
+}
+.nav__links::-webkit-scrollbar { display: none; }
+.nav__links li:first-child { margin-left: auto; } /* pushes links to the right */
+.nav__links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.925rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.nav__links a::after {                       /* underline that grows on hover / active */
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+.nav__links a:hover,
+.nav__links a.is-active { color: var(--text); }
+.nav__links a:hover::after,
+.nav__links a.is-active::after { transform: scaleX(1); }
+.nav__logo:hover { color: var(--accent); }
+
+/* ==========================================================
+   6. HERO
+   ========================================================== */
+#hero { padding: 96px 0 120px; overflow: hidden; }
+/* soft colored glows + faint dotted grid behind the hero */
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 400px at 85% 20%, rgba(129, 140, 248, 0.18), transparent 70%),
+    radial-gradient(700px 450px at 10% 90%, rgba(56, 189, 248, 0.14), transparent 70%);
+  pointer-events: none;
+}
+#hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero__inner { position: relative; z-index: 1; display: grid; gap: 56px; align-items: center; }
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 6px 16px 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(17, 26, 46, 0.7);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.hero__badge::before {                       /* pulsing "available" dot */
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70%  { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hero__sub { max-width: 56ch; margin: 24px 0 36px; color: var(--text-muted); font-size: 1.15rem; }
+
+.photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 240px;
+  border: 2px solid transparent;
+  border-radius: 28px;
+  /* gradient border: surface fill inside, gradient outside */
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gradient) border-box;
+  box-shadow: 0 0 60px -10px var(--accent-glow), var(--shadow);
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-muted);
+  transform: rotate(3deg);
+  transition: transform 0.4s;
+}
+.photo:hover { transform: rotate(0deg) scale(1.02); }
+.photo > span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* Covers the initials once the image file exists; invisible while it is missing */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: url("../assets/images/profile.jpg") center / cover no-repeat;
+}
+
+/* ==========================================================
+   7. ABOUT
+   ========================================================== */
+.about__grid { display: grid; gap: 48px; }
+.facts {
+  margin: 0;
+  background: linear-gradient(160deg, var(--surface-hi), var(--bg) 70%);
+  box-shadow: var(--shadow);
+}
+.facts div { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.facts div:first-child { padding-top: 0; }
+.facts div:last-child { padding-bottom: 0; border-bottom: 0; }
+.facts dt {
+  margin-bottom: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.facts dd { margin: 0; }
+
+/* ==========================================================
+   8. SKILLS + PROJECTS (cards share one height, links pinned to bottom)
+   ========================================================== */
+.card .tags { margin-bottom: 24px; }
+#skills .card .tags { margin-bottom: 0; }
+.card__links { display: flex; gap: 24px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+
+/* ==========================================================
+   9. EXPERIENCE & EDUCATION (timelines)
+   ========================================================== */
+.timeline-grid { display: grid; gap: 72px; }
+.timeline { position: relative; }
+.timeline::before {            /* vertical line */
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  left: 5px;
+  width: 2px;
+  background: linear-gradient(var(--accent), var(--border) 80%, transparent);
+}
+.timeline__item { position: relative; padding-left: 36px; margin-bottom: 32px; }
+.timeline__item:last-child { margin-bottom: 0; }
+.timeline__item::before {      /* glowing circle marker */
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--accent-tint), 0 0 14px var(--accent-glow);
+}
+.timeline__date {
+  margin-bottom: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+.timeline__item h3 { margin-bottom: 8px; }
+.timeline__text { margin: 0; color: var(--text-muted); }
+
+/* ==========================================================
+   10. CERTIFICATIONS (accent bar on the left of each card)
+   ========================================================== */
+#certifications .card { padding-left: 32px; justify-content: center; }
+#certifications .card::before {              /* overrides the top hairline: becomes a left bar */
+  top: 24px;
+  bottom: 24px;
+  left: 0;
+  right: auto;
+  width: 3px;
+  height: auto;
+  border-radius: 0 3px 3px 0;
+  opacity: 1;
+  transition: top 0.3s, bottom 0.3s, width 0.3s;
+}
+#certifications .card:hover::before { top: 12px; bottom: 12px; width: 5px; }
+#certifications .card h3 { margin-bottom: 8px; font-size: 1.05rem; }
+#certifications .card__text { margin: 0; font-family: "JetBrains Mono", monospace; font-size: 0.85rem; }
+
+/* ==========================================================
+   11. CONTACT
+   ========================================================== */
+#contact { overflow: hidden; }
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px 300px at 20% 100%, rgba(56, 189, 248, 0.12), transparent 70%);
+  pointer-events: none;
+}
+#contact .container { position: relative; }
+
+/* ==========================================================
+   12. FOOTER
+   ========================================================== */
+.site-footer {
+  padding: 48px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+.social {                                   /* round icon button for each social link */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.social .icon { width: 22px; height: 22px; fill: currentColor; }
+.social:hover, .social:focus-visible { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+.footer__copy { margin: 0; color: var(--text-muted); font-size: 0.875rem; }
+
+/* ==========================================================
+   13. MOTION & PSEUDO-ELEMENT EFFECTS
+   ========================================================== */
+
+/* ---- 13a. Floating profile photo: oscillates up and down on the Y axis ----
+   Uses the separate `translate` property so it never fights the tilt/hover `transform`. */
+.photo {
+  animation:
+    photo-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards,
+    float 6s ease-in-out 1.3s infinite;
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -22px; }
+}
+@keyframes photo-in {
+  from { opacity: 0; transform: rotate(-10deg) scale(0.8); }
+}
+
+/* dashed orbit ring that slowly spins around the photo (pseudo-element) */
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  border: 1px dashed rgba(129, 140, 248, 0.55);
+  border-radius: 44px;
+  animation: spin 24s linear infinite reverse;
+  pointer-events: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- 13b. Hero entrance: each piece rises in one after another ---- */
+.hero__inner > div:first-child > * {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.hero__inner > div:first-child > :nth-child(1) { animation-delay: 0.05s; }
+.hero__inner > div:first-child > :nth-child(2) { animation-delay: 0.15s; }
+.hero__inner > div:first-child > :nth-child(3) { animation-delay: 0.3s; }
+.hero__inner > div:first-child > :nth-child(4) { animation-delay: 0.45s; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+/* ---- 13c. Gradient text slowly flows left to right ---- */
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), #C084FC, var(--accent-2), var(--accent));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: flow 8s linear infinite;
+}
+@keyframes flow { to { background-position: 200% center; } }
+
+/* ---- 13d. Hero glows drift around slowly ---- */
+#hero::before { animation: drift 16s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to   { transform: translate3d(3%, 3%, 0) scale(1.12); }
+}
+
+/* ---- 13e. Scroll-progress bar under the nav (width set from JS via --progress) ---- */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gradient);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+/* ---- 13f. Button shine sweep ---- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s;
+}
+.btn:hover::before { left: 140%; }
+.btn:active { transform: translateY(0) scale(0.97); }
+
+/* ---- 13g. Card spotlight: soft glow that follows the mouse (JS sets --mx / --my) ---- */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.card:hover::after { opacity: 1; }
+.card h3 { transition: color 0.25s; }
+.card:not(.facts):hover h3 { color: var(--accent); }
+
+/* ---- 13h. Tags pop up a little on hover ---- */
+.tag { transition: transform 0.2s, border-color 0.2s, color 0.2s, background-color 0.2s; }
+.tag:hover { transform: translateY(-3px); }
+
+/* ---- 13i. Section title rule draws itself in when the title reveals ---- */
+.js .section__title::after { transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s; }
+.js .section__title.is-visible::after { transform: none; }
+
+/* ---- 13j. Timeline markers pulse; line fades in ---- */
+.timeline__item::before { animation: ring 2.8s ease-out infinite; }
+@keyframes ring {
+  0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5), 0 0 14px var(--accent-glow); }
+  70%  { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0), 0 0 14px var(--accent-glow); }
+  100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), 0 0 14px var(--accent-glow); }
+}
+
+/* ---- 13k. Nav logo dot breathes ---- */
+.nav__logo::before { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.5); box-shadow: 0 0 18px var(--accent); } }
+
+/* ---- 13l. Big outlined "Say hi" word behind the contact section ---- */
+#contact .container::after {
+  content: "Say hi";
+  position: absolute;
+  right: 24px;
+  bottom: -90px;
+  z-index: -1;
+  font-size: clamp(5rem, 13vw, 9.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(148, 163, 184, 0.16);
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 0.4s, transform 0.6s;
+}
+#contact:hover .container::after { -webkit-text-stroke-color: rgba(56, 189, 248, 0.35); transform: translateX(-12px); }
+#contact .container { isolation: isolate; }
+
+/* ---- 13m. Footer: glowing hairline across the top ---- */
+.site-footer { position: relative; }
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: min(420px, 60%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+}
+
+/* ==========================================================
+   13z. SCROLL REVEAL (only active when JS runs; see js/script.js)
+   ========================================================== */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+/* once revealed, hand hover transforms back to the card rules */
+.js .card.reveal.is-visible { transition: opacity 0.7s ease, transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+
+/* ==========================================================
+   14. DESKTOP (one breakpoint at 768px)
+   ========================================================== */
+@media (min-width: 768px) {
+  .hero__inner { grid-template-columns: 1fr auto; gap: 72px; }
+  .photo { width: 320px; height: 320px; border-radius: 36px; }
+  .photo::after { border-radius: 34px; }
+  .about__grid { grid-template-columns: 3fr 2fr; }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .section { padding: 80px 0; }
+  #hero { padding: 64px 0 80px; }
+  .nav__logo { font-size: 0.95rem; }
+  #contact .container::after { display: none; }
+  .photo::before { inset: -14px; border-radius: 38px; }
+}
+
+/* ==========================================================
+   15. REDUCED MOTION
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:hover, .card:not(.facts):hover, .tag:hover { transform: none; }
+  .photo, .photo:hover { transform: none; translate: none; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .section__title::after { transform: none; }
+}
+
+/* ==========================================================
+   15. EXTRA BUTTONS & DETAIL PAGES
+   ========================================================== */
+.btn--sm { min-height: 40px; padding: 8px 20px; font-size: 0.9rem; }
+.card__more { align-self: flex-start; margin-top: 16px; }
+.more-projects { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 40px; } /* bottom-left */
+.detail { min-height: 100vh; padding: 48px 0; }
+.detail__back { margin-bottom: 24px; }
+.detail__title { margin-bottom: 24px; }
+.detail__text { color: var(--text-muted); font-size: 1.15rem; }
+
+.detail .grid { margin-top: 32px; }
+
+.detail__body { max-width: 820px; }
+.detail__section { margin-top: 36px; }
+.detail__h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--accent); }
+.detail__section .detail__text { font-size: 1.05rem; }
+.detail__list { display: grid; gap: 8px; color: var(--text-muted); }
+.detail__list li { position: relative; padding-left: 22px; }
+.detail__list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; background: var(--gradient); }
+.flow { counter-reset: step; display: grid; gap: 12px; }
+.flow li { counter-increment: step; display: grid; gap: 2px; padding: 14px 18px 14px 56px; position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.flow li::before { content: counter(step); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-tint); color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+.flow strong { color: var(--text); }
+.flow span { color: var(--text-muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.spec { width: 100%; border-collapse: collapse; }
+.spec th, .spec td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+.spec th { background: var(--surface); color: var(--text); font-size: 0.9rem; }
+.spec td { color: var(--text-muted); }
+.spec td:first-child { color: var(--text); font-weight: 500; }
+.spec tbody tr:last-child td { border-bottom: 0; }
+.detail__links { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+.btn--disabled { color: var(--text-muted); font-style: italic; cursor: default; }
+.btn--disabled:hover { transform: none; background: rgba(255,255,255,0.03); border-color: var(--border); color: var(--text-muted); }
+.flow + .detail__text { margin-top: 16px; }
+
+/* ---- certificate / resume viewer pages ---- */
+.viewer { max-width: 1000px; }
+.viewer__title { font-size: clamp(1.5rem, 4vw, 2.25rem); margin-bottom: 28px; }
+.frame {
+  margin: 0;
+  padding: 12px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--border), 0 24px 60px -12px rgba(0, 0, 0, 0.75), 0 0 40px -10px var(--accent-glow);
+}
+.frame img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.frame__pdf { display: block; width: 100%; height: 80vh; min-height: 520px; border-radius: 6px; background: #fff; }
+.frame__pdf img { height: auto; }
+.viewer__actions { margin-top: 28px; }
+.frame__fallback { height: 100%; overflow: auto; border-radius: 6px; }
