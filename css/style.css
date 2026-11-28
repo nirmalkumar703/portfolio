@@ -1481,12 +1481,10 @@ a.link[target="_blank"]:hover::after {
 
 .rotator__word {
     grid-area: 1 / 1;
-    opacity: 0;
-    transform: translateY(0.35em);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    visibility: hidden;
+    /* no transition: the phrase simply changes */
 }
 
 .rotator__word.is-active {
-    opacity: 1;
-    transform: none;
+    visibility: visible;
 }
