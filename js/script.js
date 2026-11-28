@@ -96,7 +96,7 @@
     });
 })();
 
-/* ===== Hero headline: rotate through three phrases, one every 2 seconds ===== */
+/* ===== Hero headline: switch phrase every 2 seconds ===== */
 (function() {
     var words = document.querySelectorAll("#hero-rotator .rotator__word");
     if (words.length < 2) return;
